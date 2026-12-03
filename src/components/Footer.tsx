@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, MessageCircle, Globe2 } from "lucide-react";
 import Logo from "./Logo";
 import { company, footerQuickLinks } from "@/data/mahaznaData";
 
@@ -68,6 +68,12 @@ export default function Footer() {
             <li className="flex gap-3">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span>{company.hours}</span>
+            </li>
+            <li className="flex gap-3">
+              <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <a href={company.url} className="transition-colors hover:text-gold">
+                {company.web}
+              </a>
             </li>
           </ul>
         </div>

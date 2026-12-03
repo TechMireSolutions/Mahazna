@@ -7,7 +7,8 @@ export const company = {
   phone: "+92-322-2548132",
   whatsapp: "https://wa.me/923222548132",
   email: "info@mahaznainternational.com",
-  web: "www.mahaznainternational.com",
+  web: "mahazna.com",
+  url: "https://mahazna.com",
   hours: "Monday – Saturday | 9:00 AM – 6:00 PM (PKT)",
   mapEmbed: "https://maps.google.com/maps?q=R-591+Block+20+F.B.+Area+Karachi+Pakistan&output=embed",
 };
