@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6EE;
+  --color-cream-2: #F2EBDD;
+  --color-ivory: #FFFFFF;
+  --color-gold: #C9972C;
+  --color-gold-dark: #9A7018;
+  --color-gold-tint: #F3E7CC;
+  --color-ink: #111111;
+  --color-charcoal: #3D3B37;
+  --color-sand: #DFD5C0;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #FAF6EE; color: #111111; font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+::selection { background: #C9972C; color: #111111; }
+:focus-visible { outline: 2px solid #9A7018; outline-offset: 3px; }
+
+@keyframes word-in { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+@keyframes blur-in { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.word-in { display: inline-block; opacity: 0; animation: word-in .7s cubic-bezier(.2,.7,.2,1) forwards; }
+.blur-in { display: inline-block; opacity: 0; animation: blur-in .8s ease-out forwards; }
+.shimmer { background: linear-gradient(90deg,#F2EBDD 0%,#FAF6EE 50%,#F2EBDD 100%); background-size: 800px 100%; animation: shimmer 1.6s infinite linear; }
+.marquee-track { display: flex; width: max-content; animation: drift 38s linear infinite; }
+.card-zoom img { transition: transform .7s ease; }
+.card-zoom:hover img { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .word-in, .blur-in, .shimmer, .marquee-track { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+  html { scroll-behavior: auto; }
+}
